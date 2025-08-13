@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Signup & Login</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 320px;
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 20px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    padding: 10px;
+    margin: 8px 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  button.submit-btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button.submit-btn:hover {
+    background: #45a049;
+  }
+  .toggle-btn {
+    margin-top: 12px;
+    background: none;
+    border: none;
+    color: #2196f3;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Signup Form -->
+  <form id="signupForm">
+    <h2>Create Account</h2>
+    <input type="text" placeholder="Username" required />
+    <input type="email" placeholder="Email" required />
+    <input type="password" placeholder="Password" required />
+    <button type="submit" class="submit-btn">Sign Up</button>
+    <button type="button" class="toggle-btn" id="toLogin">Already have an account? Login</button>
+  </form>
+
+  <!-- Login Form (hidden initially) -->
+  <form id="loginForm" style="display:none;">
+    <h2>Login</h2>
+    <input type="email" placeholder="Email" required />
+    <input type="password" placeholder="Password" required />
+    <button type="submit" class="submit-btn" style="background:#2196f3;">Login</button>
+    <button type="button" class="toggle-btn" id="toSignup">Don't have an account? Sign Up</button>
+  </form>
+
+</div>
+
+<script>
+  const signupForm = document.getElementById('signupForm');
+  const loginForm = document.getElementById('loginForm');
+  const toLoginBtn = document.getElementById('toLogin');
+  const toSignupBtn = document.getElementById('toSignup');
+
+  toLoginBtn.addEventListener('click', () => {
+    signupForm.style.display = 'none';
+    loginForm.style.display = 'flex';
+  });
+
+  toSignupBtn.addEventListener('click', () => {
+    loginForm.style.display = 'none';
+    signupForm.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>
+
